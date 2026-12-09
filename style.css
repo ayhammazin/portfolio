@@ -2610,38 +2610,100 @@ background: linear-gradient(
 
 
 
+
 /* =========================================
    ANIMATION 05 — TERMINAL INTERACTIF
 ========================================= */
 
-/* Taille et position */
-
 .hero-code {
     margin: -8px 0 22px;
     color: #dbe6f5;
-
     font-family: "Courier New", monospace;
     font-size: 20px;
     line-height: 1.5;
 }
 
-/* Texte animé */
-
 .hero-code-typing {
     display: inline-block;
-
     width: 0;
     max-width: 100%;
     overflow: hidden;
     white-space: nowrap;
     vertical-align: bottom;
-
     border-right: 2px solid #f7bb62;
 
     animation:
-        codeCycle 24s linear 1.8s infinite both,
+        codeCycle 19.9s linear 0s infinite both,
         codeCursor 0.8s step-end infinite;
 }
+
+.code-keyword {
+    color: #78b9fa;
+}
+
+.code-string {
+    color: #a6d9b8;
+}
+
+/* Écriture, attente, effacement et pause */
+
+
+@keyframes codeCycle {
+
+    /* Écriture lente : 8 secondes */
+    0% {
+        width: 0;
+        animation-timing-function: steps(30, end);
+    }
+
+    40.2% {
+        width: 30ch;
+    }
+
+    /* Texte visible : 10 secondes */
+    90.45% {
+        width: 30ch;
+        animation-timing-function: steps(30, end);
+    }
+
+    /* Effacement : 1,4 seconde */
+    97.49% {
+        width: 0;
+    }
+
+    /* Pause : 0,5 seconde */
+    100% {
+        width: 0;
+    }
+}
+
+
+/* Curseur clignotant */
+
+@keyframes codeCursor {
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .hero-code {
+        font-size: 15px;
+    }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-code-typing {
+        width: 30ch;
+        animation: none;
+        border-right: none;
+    }
+}
+
 
 /* Couleurs du code */
 
@@ -2708,5 +2770,303 @@ background: linear-gradient(
         width: 30ch;
         animation: none;
         border-right: none;
+    }
+}
+
+
+/* =========================================
+   DATE DE LA FORMATION JAVA
+========================================= */
+
+.formation-session {
+    align-self: center;
+    max-width: 90%;
+    margin: 0 0 16px;
+
+    color: #dce5f2;
+    font-size: 17px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.formation-session strong {
+    color: #f7bb62;
+}
+
+.formation-session small {
+    color: #aebed3;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   LISIBILITÉ — GRANDS ÉCRANS ET TV
+========================================= */
+
+@media (min-width: 1100px) {
+
+    /* Contraste des pages internes */
+
+    :is(
+        .parcours-section,
+        .microbus-section,
+        .metier-section,
+        .competences-section,
+        .formation-section,
+        .plan-section,
+        .avenir-section
+    ) {
+        --text-secondary: #d7e1ef;
+    }
+
+    /* Navigation principale */
+
+    .top-nav a {
+        font-size: 15px;
+    }
+
+    /* Descriptions sous les titres */
+
+    .section-description {
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    /* 01 — Mon parcours */
+
+    .parcours-card ul {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    /* 02 — Microbus */
+
+    .microbus-left p,
+    .microbus-projects,
+    .microbus-skills span {
+        font-size: 17px;
+    }
+
+    /* 03 — Mon métier */
+
+    .metier-panel p,
+    .metier-passion p {
+        font-size: 17px;
+    }
+
+    .metier-tools span {
+        font-size: 16px;
+    }
+
+    .metier-step p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    /* 04 — Compétences */
+
+    .comp-quality strong {
+        font-size: 17px;
+    }
+
+    .comp-quality small {
+        font-size: 15px;
+    }
+
+    .comp-tags span,
+    .comp-goals li {
+        font-size: 16px;
+    }
+
+    /* 05 — Formation */
+
+    .formation-fact span,
+    .formation-label {
+        font-size: 14px;
+    }
+
+    .formation-skills span,
+    .formation-tests li,
+    .formation-note {
+        font-size: 16px;
+    }
+
+    .formation-cess {
+        font-size: 14px;
+    }
+
+    /* 06 — Plan d'action */
+
+    .plan-step p,
+    .plan-alternative > p {
+        font-size: 17px;
+    }
+
+    /* 07 — Mon avenir */
+
+    .avenir-vision-text {
+        font-size: 18px;
+    }
+
+    .avenir-passion p,
+    .avenir-goal p,
+    .avenir-conclusion p:not(.avenir-label) {
+        font-size: 16px;
+    }
+
+    /* Navigation entre les pages */
+
+    .page-navigation a,
+    .page-navigation span {
+        font-size: 16px;
+    }
+}
+
+
+/* =========================================
+   DATE DE LA FORMATION JAVA
+========================================= */
+
+.formation-session {
+    align-self: center;
+    max-width: 90%;
+    margin: 0 0 16px;
+
+    color: #dce5f2;
+    font-size: 17px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.formation-session strong {
+    color: #f7bb62;
+}
+
+.formation-session small {
+    color: #aebed3;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   LISIBILITÉ — GRANDS ÉCRANS ET TV
+========================================= */
+
+@media (min-width: 1100px) {
+
+    /* Contraste des pages internes */
+
+    :is(
+        .parcours-section,
+        .microbus-section,
+        .metier-section,
+        .competences-section,
+        .formation-section,
+        .plan-section,
+        .avenir-section
+    ) {
+        --text-secondary: #d7e1ef;
+    }
+
+    /* Navigation principale */
+
+    .top-nav a {
+        font-size: 15px;
+    }
+
+    /* Descriptions sous les titres */
+
+    .section-description {
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    /* 01 — Mon parcours */
+
+    .parcours-card ul {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    /* 02 — Microbus */
+
+    .microbus-left p,
+    .microbus-projects,
+    .microbus-skills span {
+        font-size: 17px;
+    }
+
+    /* 03 — Mon métier */
+
+    .metier-panel p,
+    .metier-passion p {
+        font-size: 17px;
+    }
+
+    .metier-tools span {
+        font-size: 16px;
+    }
+
+    .metier-step p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    /* 04 — Compétences */
+
+    .comp-quality strong {
+        font-size: 17px;
+    }
+
+    .comp-quality small {
+        font-size: 15px;
+    }
+
+    .comp-tags span,
+    .comp-goals li {
+        font-size: 16px;
+    }
+
+    /* 05 — Formation */
+
+    .formation-fact span,
+    .formation-label {
+        font-size: 14px;
+    }
+
+    .formation-skills span,
+    .formation-tests li,
+    .formation-note {
+        font-size: 16px;
+    }
+
+    .formation-cess {
+        font-size: 14px;
+    }
+
+    /* 06 — Plan d'action */
+
+    .plan-step p,
+    .plan-alternative > p {
+        font-size: 17px;
+    }
+
+    /* 07 — Mon avenir */
+
+    .avenir-vision-text {
+        font-size: 18px;
+    }
+
+    .avenir-passion p,
+    .avenir-goal p,
+    .avenir-conclusion p:not(.avenir-label) {
+        font-size: 16px;
+    }
+
+    /* Navigation entre les pages */
+
+    .page-navigation a,
+    .page-navigation span {
+        font-size: 16px;
     }
 }
