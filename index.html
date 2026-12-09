@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mon projet professionnel | Aiham Al-Darraji</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ===== MENU PRINCIPAL ===== -->
+
+    <header class="site-header">
+
+ 
+<div class="logo home-logo">
+    <span class="home-logo-first">Aiham</span>
+    <span class="home-logo-last">Al-Darraji</span>
+</div>
+
+        <nav class="top-nav"
+             aria-label="Sommaire du site">
+
+            <a href="index.html" class="active">
+                Accueil
+            </a>
+
+            <a href="parcours.html">
+                Mon parcours
+            </a>
+
+            <a href="microbus.html">
+                Microbus
+            </a>
+
+            <a href="metier.html">
+                Mon métier
+            </a>
+
+            <a href="competences.html">
+                Compétences
+            </a>
+
+            <a href="formation.html">
+                Formation
+            </a>
+
+            <a href="plan.html">
+                Plan d'action
+            </a>
+
+            <a href="avenir.html">
+                Mon avenir
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+
+    <main>
+
+        <section id="accueil" class="hero">
+
+            <!-- ===== PRÉSENTATION ===== -->
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    MICROBUS · TECHN-E-COM · 2026
+                </p>
+
+                <h1>
+                    Mon projet professionnel
+                </h1>
+
+                <h2>
+                    Développeur de logiciels
+                </h2>
+
+
+<!-- ===== CODE ANIMÉ ===== -->
+
+<p class="hero-code">
+    <span class="hero-code-typing">
+        <span class="code-keyword">const</span> avenir =
+        <span class="code-string">"Développeur";</span>
+    </span>
+</p>
+
+                <p class="hero-description">
+                    Mon parcours, mes compétences
+                    et mon avenir dans l'informatique.
+                </p>
+
+                <a href="parcours.html"
+                   class="hero-button">
+
+                    Découvrir mon parcours →
+
+                </a>
+
+            </div>
+
+
+            <!-- ===== PARCOURS INTERACTIF ===== -->
+
+            <div class="hero-visual">
+
+                <div class="journey-scene">
+
+                    <!-- La nouvelle image est en CSS -->
+                    <div class="scene-background"></div>
+
+                    <!-- Personnage masqué temporairement -->
+                    <div class="scene-person"></div>
+
+
+                    <!-- ===== CHEMIN LUMINEUX ===== -->
+
+ 
+<!-- ===== CHEMIN LUMINEUX ANIMÉ ===== -->
+
+<svg class="journey-path"
+     viewBox="0 0 600 450"
+     preserveAspectRatio="none"
+     aria-hidden="true">
+
+    <!-- Lumière diffuse du chemin -->
+
+    <path class="path-glow"
+          d="M 95 425
+             C 140 405, 175 375, 210 337
+             S 405 310, 375 255
+             S 190 225, 220 185
+             S 425 160, 410 115
+             S 405 55, 440 30" />
+
+
+    <!-- Ligne principale du chemin -->
+
+    <path class="path-line"
+          d="M 95 425
+             C 140 405, 175 375, 210 337
+             S 405 310, 375 255
+             S 190 225, 220 185
+             S 425 160, 410 115
+             S 405 55, 440 30" />
+
+
+    <!-- Lumière mobile -->
+
+    <g class="route-spark" opacity="0">
+
+        <!-- Halo extérieur -->
+
+        <circle r="13"
+                fill="#f7bb62"
+                opacity="0.18" />
+
+        <!-- Halo intérieur -->
+
+        <circle r="7"
+                fill="#ffd58d"
+                opacity="0.50" />
+
+        <!-- Point lumineux -->
+
+        <circle r="3.5"
+                fill="#fff5d5" />
+
+
+        <!-- Apparition après le tracé du chemin -->
+
+        <set attributeName="opacity"
+             to="1"
+             begin="3s"
+             fill="freeze" />
+
+
+        <!-- Déplacement sur le chemin -->
+
+        <animateMotion
+            begin="3s"
+            dur="9s"
+            repeatCount="indefinite"
+            path="M 95 425
+                  C 140 405, 175 375, 210 337
+                  S 405 310, 375 255
+                  S 190 225, 220 185
+                  S 425 160, 410 115
+                  S 405 55, 440 30" />
+
+    </g>
+
+</svg>
+
+
+
+                    <!-- ===== 01 IRAK ===== -->
+
+                    <details name="etapes"
+                             class="journey-stop stop-1">
+
+                        <summary>
+                            <span>01</span> Irak
+                        </summary>
+
+                        <p>
+                            Mes premières responsabilités.
+
+                            <a href="parcours.html"
+                               class="journey-link">
+                                Découvrir cette étape →
+                            </a>
+                        </p>
+
+                    </details>
+
+
+                    <!-- ===== 02 ÉGYPTE ===== -->
+
+                    <details name="etapes"
+                             class="journey-stop stop-2">
+
+                        <summary>
+                            <span>02</span> Égypte
+                        </summary>
+
+                        <p>
+                            Mon expérience
+                            de guide touristique.
+
+                            <a href="parcours.html"
+                               class="journey-link">
+                                Découvrir cette étape →
+                            </a>
+                        </p>
+
+                    </details>
+
+
+                    <!-- ===== 03 BELGIQUE ===== -->
+
+                    <details name="etapes"
+                             class="journey-stop stop-3">
+
+                        <summary>
+                            <span>03</span> Belgique
+                        </summary>
+
+                        <p>
+                            Musique, créativité
+                            et Radio Prima.
+
+                            <a href="parcours.html"
+                               class="journey-link">
+                                Découvrir cette étape →
+                            </a>
+                        </p>
+
+                    </details>
+
+
+                    <!-- ===== 04 MICROBUS ===== -->
+
+                    <details name="etapes"
+                             class="journey-stop stop-4">
+
+                        <summary>
+                            <span>04</span> Microbus
+                        </summary>
+
+                        <p>
+                            Découverte du numérique
+                            et nouveaux projets.
+
+                            <a href="microbus.html"
+                               class="journey-link">
+                                Découvrir cette étape →
+                            </a>
+                        </p>
+
+                    </details>
+
+
+                    <!-- ===== 05 TECHNIFUTUR ===== -->
+
+                    <details name="etapes"
+                             class="journey-stop stop-5">
+
+                        <summary>
+                            <span>05</span> Technifutur
+                        </summary>
+
+                        <p>
+                            Mon projet de formation
+                            Java / Angular.
+
+                            <a href="formation.html"
+                               class="journey-link">
+                                Découvrir cette étape →
+                            </a>
+                        </p>
+
+                    </details>
+
+
+                    <!-- ===== 06 MON AVENIR ===== -->
+
+                    <details name="etapes"
+                             class="journey-stop stop-6">
+
+                        <summary>
+                            <span>06</span> Mon avenir
+                        </summary>
+
+                        <p>
+                            Devenir développeur
+                            de logiciels.
+
+                            <a href="avenir.html"
+                               class="journey-link">
+                                Découvrir cette étape →
+                            </a>
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+
+
+<!-- ===== RÉSEAU NUMÉRIQUE DISCRET ===== -->
+
+<svg class="city-network"
+     viewBox="0 0 500 180"
+     aria-hidden="true">
+
+    <!-- Connexions courtes et discrètes -->
+
+    <path class="network-line"
+          d="M 35 128 L 80 103 L 125 113" />
+
+    <path class="network-line"
+          d="M 183 100 L 228 68 L 267 87" />
+
+    <path class="network-line"
+          d="M 335 67 L 375 38 L 426 54" />
+
+    <!-- Petits points lumineux -->
+
+    <circle class="network-node" cx="35" cy="128" r="2" />
+    <circle class="network-node" cx="80" cy="103" r="2" />
+    <circle class="network-node" cx="125" cy="113" r="2" />
+
+    <circle class="network-node" cx="183" cy="100" r="2" />
+    <circle class="network-node" cx="228" cy="68" r="2" />
+    <circle class="network-node" cx="267" cy="87" r="2" />
+
+    <circle class="network-node" cx="335" cy="67" r="2" />
+    <circle class="network-node" cx="375" cy="38" r="2" />
+    <circle class="network-node" cx="426" cy="54" r="2" />
+
+</svg>
+
+
+        </section>
+
+    </main>
+
+</body>
+</html>
