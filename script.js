@@ -1,450 +1,387 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Ne pas modifier la page d'accueil
-    const page = document.querySelector("main > section:not(.hero)");
-
-    if (!page) return;
-
-
     // ========================================
-    // STYLE DES PAGES INTERNES
+    // STYLES COMMUNS ET LISIBILITÉ
     // ========================================
 
     const style = document.createElement("style");
+    style.id = "site-behavior-styles";
 
     style.textContent = `
 
-        /* =====================================
-           LISIBILITÉ
-        ===================================== */
-
-        main > section:not(.hero) {
-            --text-secondary: #e4ecf7;
-            font-family: system-ui, Arial, sans-serif;
+        .mobile-menu-button {
+            display: none;
         }
 
-        main > section:not(.hero) .section-description {
-            color: #e4ecf7;
-            font-weight: 500;
-        }
-
-        .top-nav a {
-            font-weight: 600;
-        }
-
-
-        /* =====================================
-           GRANDS ÉCRANS ET TÉLÉVISION
-        ===================================== */
+        /* LISIBILITÉ SUR LES GRANDS ÉCRANS */
 
         @media (min-width: 1001px) {
 
-            .top-nav a {
-                font-size: 15px;
-            }
-
+            main > section:not(.hero)
             .section-description {
+                color: #e4ecf7;
                 font-size: 20px;
-                line-height: 1.5;
-            }
-
-            /* MON PARCOURS */
-
-            .parcours-card li {
-                font-size: 18px;
-                font-weight: 500;
-                line-height: 1.55;
-            }
-
-            .card-date {
-                font-size: 16px;
-                font-weight: 600;
-            }
-
-            /* MICROBUS */
-
-            .microbus-left p,
-            .microbus-projects {
-                font-size: 18px;
-                font-weight: 500;
-                line-height: 1.55;
-            }
-
-            .microbus-skills span {
-                font-size: 18px;
-                font-weight: 600;
-            }
-
-            /* MON MÉTIER */
-
-            .metier-panel p,
-            .metier-passion p {
-                font-size: 18px;
                 font-weight: 500;
             }
 
-            .metier-tools span {
-                font-size: 17px;
-                font-weight: 600;
-            }
-
-            .metier-step p {
-                font-size: 17px;
+            main > section:not(.hero) :is(
+                .parcours-card li,
+                .microbus-left p,
+                .microbus-projects,
+                .metier-panel p,
+                .metier-passion p,
+                .formation-note,
+                .avenir-vision-text,
+                .avenir-passion p,
+                .avenir-goal p,
+                .avenir-conclusion p:not(.avenir-label)
+            ) {
+                color: #e4ecf7;
+                font-size: 18px;
                 font-weight: 500;
                 line-height: 1.5;
             }
 
-            .metier-step h3 {
-                font-size: 20px;
-            }
-
-            /* COMPÉTENCES */
-
-            .comp-quality strong {
+            .metier-step p,
+            .plan-step p {
                 font-size: 17px;
-                font-weight: 700;
+                font-weight: 500;
             }
 
             .comp-quality small {
-                color: #e4ecf7;
                 font-size: 16px;
                 font-weight: 500;
-                line-height: 1.45;
             }
 
-            .comp-tags span,
-            .comp-goals li {
+            :is(
+                .comp-tags span,
+                .comp-goals li,
+                .microbus-skills span,
+                .metier-tools span,
+                .formation-skills span,
+                .formation-tests li
+            ) {
                 font-size: 16px;
                 font-weight: 600;
-                color: #f0f5ff;
-            }
-
-            .comp-panel h3 {
-                font-size: 19px;
-            }
-
-            /* FORMATION */
-
-            .formation-fact span,
-            .formation-label {
-                font-size: 14px;
-            }
-
-            .formation-skills span,
-            .formation-tests li {
-                font-size: 17px;
-                font-weight: 600;
-            }
-
-            .formation-note {
-                font-size: 18px;
-                font-weight: 500;
             }
 
             .formation-cess {
                 font-size: 15px;
-                font-weight: 500;
-                line-height: 1.5;
+            }
+        }
+
+
+        /* MENU MOBILE */
+
+        @media (max-width: 800px) {
+
+            .site-header {
+                position: relative;
+                z-index: 100;
+                flex-wrap: wrap !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+
+                gap: 10px;
+                padding: 16px !important;
             }
 
-            /* PLAN D'ACTION */
-
-            .plan-step p,
-            .plan-alternative > p {
-                font-size: 17px;
-                font-weight: 500;
-                line-height: 1.55;
-            }
-
-            .plan-step h2 {
-                font-size: 20px;
-            }
-
-            /* MON AVENIR */
-
-            .avenir-vision-text {
+            .site-header .logo {
+                width: auto !important;
+                min-width: 0;
                 font-size: 19px;
-                font-weight: 500;
             }
 
-            .avenir-passion p,
-            .avenir-goal p,
-            .avenir-conclusion p:not(.avenir-label) {
-                font-size: 18px;
-                font-weight: 500;
-                line-height: 1.5;
+            .site-header .home-logo {
+                font-size: clamp(18px, 5vw, 22px);
             }
 
-            /* NAVIGATION */
+            .mobile-menu-button {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
 
-            .page-navigation a,
-            .page-navigation span {
-                font-size: 16px;
-                font-weight: 600;
+                padding: 10px 12px;
+
+                color: #f7bb62;
+                background: #10203a;
+                border: 1px solid #f7bb62;
+                border-radius: 11px;
+
+                font: 600 14px Arial, sans-serif;
+                cursor: pointer;
             }
 
-        }
+            
+.site-header .top-nav {
+    display: none !important;
+    position: static !important;
+
+    order: 3;
+    flex: 0 0 100%;
+
+    width: 100% !important;
+    max-height: 45dvh;
+    padding: 12px;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    background: #0b1b31;
+
+    border: 1px solid rgba(247,187,98,.4);
+    border-radius: 14px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+}
 
 
-        /* =====================================
-           DATE FORMATION JAVA
-        ===================================== */
-
-        .formation-session {
-            color: #e4ecf7;
-            font-size: 18px;
-            font-weight: 500;
-        }
-
-        .formation-session strong {
-            color: #f7bb62;
-        }
-
-        .formation-session small {
-            color: #e0e8f4;
-            font-size: 15px;
-        }
-
-
-        /* =====================================
-           LIGNE DORÉE SOUS LES TITRES
-        ===================================== */
-
-        main > section:not(.hero) .section-heading {
-            position: relative;
-        }
-
-        main > section:not(.hero) .section-heading::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: -9px;
-
-            width: 65px;
-            height: 2px;
-
-            transform: translateX(-50%);
-
-            background: linear-gradient(
-                90deg,
-                transparent,
-                #f7bb62,
-                transparent
-            );
-
-            box-shadow:
-                0 0 12px rgba(247, 187, 98, 0.35);
-
-            border-radius: 20px;
-        }
-
-
-        /* =====================================
-           APPARITION DES CARTES
-        ===================================== */
-
-        .tv-item {
-            opacity: 0;
-            translate: 0 14px;
-
-            transition:
-                opacity 0.5s ease,
-                translate 0.5s ease;
-
-            transition-delay: var(--tv-delay, 0ms);
-        }
-
-        .tv-item.tv-visible {
-            opacity: 1;
-            translate: 0 0;
-        }
-
-
-        /* =====================================
-           EFFETS DORÉS
-        ===================================== */
-
-        :is(
-            .parcours-card,
-            .microbus-left,
-            .microbus-right,
-            .metier-panel,
-            .metier-step,
-            .comp-panel,
-            .comp-quality,
-            .formation-fact,
-            .formation-panel,
-            .plan-step,
-            .avenir-vision,
-            .avenir-goal
-        ) {
-            transition:
-                transform 0.3s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
-        }
-
-        :is(
-            .parcours-card,
-            .microbus-left,
-            .microbus-right,
-            .metier-panel,
-            .metier-step,
-            .comp-panel,
-            .comp-quality,
-            .formation-fact,
-            .formation-panel,
-            .plan-step,
-            .avenir-vision,
-            .avenir-goal
-        ):hover {
-            border-color: rgba(247,187,98,0.8);
-
-            box-shadow:
-                0 12px 30px rgba(0,0,0,0.25),
-                0 0 22px rgba(247,187,98,0.12);
-        }
-
-
-        /* =====================================
-           LIGNE DU PLAN D'ACTION
-        ===================================== */
-
-        .plan-steps::before {
-            transform-origin: left center;
-            animation: planLine 1.2s ease-out both;
-        }
-
-        @keyframes planLine {
-            from {
-                transform: scaleX(0);
+            .site-header.menu-open .top-nav {
+                display: grid !important;
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+                gap: 8px;
             }
 
-            to {
-                transform: scaleX(1);
+            .site-header .top-nav a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                min-height: 46px;
+                padding: 12px 8px;
+
+                white-space: normal !important;
+                text-align: center;
+
+                background: #142843;
+                border: 1px solid rgba(247,187,98,.2);
+                border-radius: 10px;
+            }
+
+            .site-header .top-nav a.active {
+                border-color: #f7bb62;
             }
         }
 
-        .plan-step p + p {
-            margin-top: 12px;
-        }
 
+        /* ANIMATION DES CARTES */
 
-        /* =====================================
-           LUMIÈRES DISCRÈTES
-        ===================================== */
+        @media (prefers-reduced-motion: no-preference) {
 
-        .microbus-result h3,
-        .avenir-passion span {
-            text-shadow:
-                0 0 16px rgba(247,187,98,0.20);
-        }
-
-        .metier-step > span,
-        .avenir-number {
-            text-shadow:
-                0 0 10px rgba(247,187,98,0.25);
-        }
-
-
-        /* =====================================
-           ACCESSIBILITÉ
-        ===================================== */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .tv-item,
-            .tv-item.tv-visible {
-                opacity: 1;
-                translate: none;
-                transition: none;
+            .page-reveal {
+                animation: pageReveal .5s ease both;
             }
 
-            .plan-steps::before {
-                animation: none;
+            @keyframes pageReveal {
+
+                from {
+                    opacity: .8;
+                    transform: translateY(9px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
         }
-
     `;
 
     document.head.appendChild(style);
 
 
     // ========================================
-    // ANIMATIONS DES CARTES
+    // MENU MOBILE
     // ========================================
 
-    if (window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches) return;
+    const header = document.querySelector(".site-header");
+    const nav = header?.querySelector(".top-nav");
+
+    if (header && nav) {
+
+        if (!nav.id) {
+            nav.id = "main-mobile-nav";
+        }
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "mobile-menu-button";
+        button.textContent = "☰ Menu";
+
+        button.setAttribute("aria-controls", nav.id);
+        button.setAttribute("aria-expanded", "false");
+
+        nav.before(button);
+
+        function closeMenu() {
+
+            header.classList.remove("menu-open");
+
+            button.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+
+        button.addEventListener("click", () => {
+
+            const open = header.classList.toggle(
+                "menu-open"
+            );
+
+            button.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+        });
+
+        document.addEventListener("click", event => {
+
+            if (!header.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        nav.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+        });
+    }
 
 
-    const selectors = [
-        ".section-heading",
-        ".parcours-card",
-        ".microbus-left",
-        ".microbus-right",
-        ".microbus-skills span",
-        ".microbus-result",
-        ".metier-panel",
-        ".metier-tools span",
-        ".metier-step",
-        ".metier-passion",
-        ".comp-panel",
-        ".comp-quality",
-        ".comp-next",
-        ".formation-fact",
-        ".formation-panel",
-        ".formation-skills span",
-        ".formation-tests li",
-        ".formation-session",
-        ".plan-step",
-        ".avenir-vision",
-        ".avenir-goal",
+    // ========================================
+    // ANIMATIONS DES PAGES INTERNES
+    // ========================================
+
+    const section = document.querySelector(
+        "main > section:not(.hero)"
+    );
+
+    if (!section) return;
+
+    if (
+        !("IntersectionObserver" in window) ||
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        return;
+    }
+
+    const cards = section.querySelectorAll(
+        ".parcours-card, .microbus-left, .microbus-right, " +
+        ".microbus-result, .metier-panel, .metier-step, " +
+        ".metier-passion, .comp-panel, .comp-next, " +
+        ".formation-fact, .formation-panel, .formation-session, " +
+        ".plan-step, .avenir-vision, .avenir-goal, " +
         ".avenir-conclusion"
-    ];
+    );
 
+    const observer = new IntersectionObserver(entries => {
 
-    const elements = [];
+        entries.forEach(entry => {
 
-    selectors.forEach(selector => {
+            if (!entry.isIntersecting) return;
 
-        page.querySelectorAll(selector).forEach(element => {
+            entry.target.classList.add("page-reveal");
 
-            if (elements.includes(element)) return;
-
-            elements.push(element);
-
+            observer.unobserve(entry.target);
         });
 
+    }, {
+        threshold: 0.08
     });
 
-
-    elements.forEach((element, index) => {
-
-        element.classList.add("tv-item");
-
-        element.style.setProperty(
-            "--tv-delay",
-            Math.min(index * 45, 300) + "ms"
-        );
-
-    });
-
-
-    // Afficher rapidement tous les éléments
-
-    requestAnimationFrame(() => {
-
-        requestAnimationFrame(() => {
-
-            elements.forEach(element => {
-                element.classList.add("tv-visible");
-            });
-
-        });
-
-    });
+    cards.forEach(card => observer.observe(card));
 
 });
+/* ===== INFORMATIONS DES ÉTAPES SUR MOBILE ===== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const scene = document.querySelector(".hero .journey-scene");
+    if (!scene) return;
+
+    const mobile = window.matchMedia("(max-width: 800px)");
+
+    const panel = document.createElement("aside");
+    panel.className = "mobile-stage-info";
+    panel.hidden = true;
+    panel.setAttribute("aria-live", "polite");
+
+    scene.appendChild(panel);
+    scene.classList.add("mobile-info-ready");
+
+    const stops = [...scene.querySelectorAll(".journey-stop")];
+
+    stops.forEach((stop, index) => {
+
+        stop.addEventListener("toggle", () => {
+
+            if (!mobile.matches) return;
+
+            if (!stop.open) {
+                if (panel.dataset.stop === String(index)) {
+                    panel.hidden = true;
+                }
+                return;
+            }
+
+            panel.dataset.stop = String(index);
+            panel.replaceChildren();
+
+            const head = document.createElement("div");
+            head.className = "stage-info-head";
+
+            const title = document.createElement("strong");
+            title.textContent =
+                stop.querySelector("summary").textContent.trim();
+
+            const close = document.createElement("button");
+            close.type = "button";
+            close.textContent = "×";
+            close.setAttribute("aria-label", "Fermer");
+
+            close.addEventListener("click", () => {
+                stop.open = false;
+                panel.hidden = true;
+            });
+
+            head.append(title, close);
+
+            const content =
+                stop.querySelector(":scope > p").cloneNode(true);
+
+            panel.append(head, content);
+            panel.hidden = false;
+
+            // Afficher le panneau s'il est hors écran
+
+            const rect = panel.getBoundingClientRect();
+
+            if (
+                rect.bottom < 0 ||
+                rect.top > window.innerHeight
+            ) {
+                panel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+        });
+    });
+});
+

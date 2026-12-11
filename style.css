@@ -215,7 +215,6 @@ body {
     background: transparent;
 }
 
-
 /* Désactiver les anciens dessins */
 
 .hero .journey-scene::before,
@@ -3068,5 +3067,1491 @@ background: linear-gradient(
     .page-navigation a,
     .page-navigation span {
         font-size: 16px;
+    }
+}
+
+
+/* =========================================
+   VERSION MOBILE — DESIGN RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    /* ===== RÉGLAGES GÉNÉRAUX ===== */
+
+    html, body {
+        width: 100%;
+        overflow-x: clip;
+    }
+
+    body {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* ===== EN-TÊTE ===== */
+
+    .site-header {
+        padding: 18px 16px 8px;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 21px;
+        letter-spacing: 0.3px;
+    }
+
+    .home-logo {
+        width: auto;
+        font-size: 25px;
+        justify-content: center;
+    }
+
+    /* Menu horizontal défilant */
+
+    .top-nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 3px 2px 12px;
+
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .top-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .top-nav a {
+        flex: 0 0 auto;
+        padding: 9px 13px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+
+        border: 1px solid rgba(247,187,98,0.17);
+        background: rgba(16,32,58,0.85);
+        border-radius: 20px;
+
+        scroll-snap-align: start;
+    }
+
+    .top-nav a.active {
+        background: rgba(247,187,98,0.15);
+        border: 1px solid #f7bb62;
+    }
+
+
+    /* =====================================
+       PAGE D'ACCUEIL
+    ===================================== */
+
+    .hero {
+        min-height: auto;
+        padding: 35px 18px 42px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 28px;
+
+        text-align: center;
+
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(7,16,31,0.83),
+                rgba(7,16,31,0.94)
+            ),
+            url("hero2.png");
+
+        background-position: center center;
+        background-size: cover;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 1.6px;
+        margin-bottom: 16px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 8vw, 39px);
+        line-height: 1.15;
+        margin-bottom: 17px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+        margin-bottom: 22px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #e4ecf7;
+    }
+
+    .hero-code {
+        font-size: clamp(13px, 3.7vw, 16px);
+        margin: 0 0 20px;
+    }
+
+    .hero-button {
+        margin-top: 24px;
+        padding: 14px 23px;
+        font-size: 15px;
+    }
+
+    /* ===== PARCOURS INTERACTIF ===== */
+
+    .hero-visual {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        display: block;
+    }
+
+    .journey-scene {
+        width: 100%;
+        height: auto;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        align-items: start;
+    }
+
+    /* Masquer la route sur mobile */
+
+    .journey-path,
+    .hero .city-network {
+        display: none;
+    }
+
+    /* Transformer les étapes en cartes */
+
+    .hero .journey-stop {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 100%;
+        min-width: 0;
+        transform: none;
+    }
+
+    .hero .journey-stop > summary {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        min-height: 49px;
+        padding: 10px 6px;
+
+        font-size: 13px;
+        text-align: center;
+
+        background: rgba(16,32,58,0.92);
+        border: 1px solid rgba(247,187,98,0.4);
+        border-radius: 12px;
+    }
+
+    .hero .journey-stop > summary span {
+        font-size: 12px;
+    }
+
+    /* Une étape ouverte prend toute la largeur */
+
+    .hero .journey-stop[open] {
+        grid-column: 1 / -1;
+    }
+
+    .hero .journey-stop > p {
+        position: static;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 100%;
+        margin: 8px 0 0;
+        padding: 14px;
+
+        transform: none;
+
+        font-size: 14px;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .hero .journey-link {
+        font-size: 14px;
+    }
+
+
+    /* =====================================
+       TOUTES LES PAGES INTERNES
+    ===================================== */
+
+    main > section:not(.hero) {
+        min-height: auto;
+        padding: 32px 18px 45px;
+
+        display: block;
+
+        --text-secondary: #e4ecf7;
+    }
+
+    .section-heading,
+    .formation-heading,
+    .competences-heading,
+    .plan-heading,
+    .avenir-heading {
+        margin: 0 0 27px;
+    }
+
+    main > section:not(.hero) .section-heading h1,
+    main > section:not(.hero) .section-heading h2 {
+        font-size: clamp(29px, 7.5vw, 36px);
+        line-height: 1.2;
+        margin-bottom: 12px;
+        overflow-wrap: break-word;
+    }
+
+    .section-label {
+        font-size: 12px;
+        letter-spacing: 1.8px;
+        margin-bottom: 10px;
+    }
+
+    .section-description {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: #e4ecf7;
+    }
+
+
+    /* =====================================
+       01 — MON PARCOURS
+    ===================================== */
+
+    .parcours-grid {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    .parcours-card {
+        padding: 23px 21px;
+    }
+
+    .parcours-card h2,
+    .parcours-card h3 {
+        font-size: 26px;
+        margin: 10px 0 5px;
+    }
+
+    .card-date {
+        margin-bottom: 12px;
+        font-size: 15px;
+    }
+
+    .parcours-card ul {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .parcours-card li {
+        margin-bottom: 8px;
+    }
+
+
+    /* =====================================
+       02 — MICROBUS
+    ===================================== */
+
+    .microbus-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .microbus-left,
+    .microbus-right {
+        padding: 23px 20px;
+    }
+
+    .microbus-content h3 {
+        font-size: 21px;
+        margin-bottom: 14px;
+    }
+
+    .microbus-left p,
+    .microbus-projects {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .microbus-skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .microbus-skills span {
+        font-size: 14px;
+        padding: 13px 7px;
+    }
+
+    .microbus-result {
+        margin: 24px auto 0;
+    }
+
+    .microbus-result h3 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+
+    /* =====================================
+       03 — MON MÉTIER
+    ===================================== */
+
+    .metier-overview,
+    .metier-steps {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .metier-overview {
+        margin-bottom: 22px;
+    }
+
+    .metier-panel {
+        padding: 21px 19px;
+    }
+
+    .metier-panel h2 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .metier-panel p {
+        font-size: 16px;
+    }
+
+    .metier-tools span {
+        font-size: 14px;
+        padding: 9px 12px;
+    }
+
+    .metier-workflow > h2 {
+        margin-bottom: 13px;
+    }
+
+    .metier-step {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr);
+        align-items: center;
+        gap: 4px 13px;
+        padding: 14px 16px;
+    }
+
+    .metier-step > span {
+        grid-row: span 2;
+        width: 36px;
+        height: 36px;
+
+        display: grid;
+        place-items: center;
+
+        border-radius: 50%;
+        background: rgba(247,187,98,0.12);
+    }
+
+    .metier-step h3 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .metier-step p {
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .metier-passion {
+        margin-top: 16px;
+        padding: 18px;
+    }
+
+    .metier-passion p {
+        font-size: 16px;
+    }
+
+
+    /* =====================================
+       04 — MES COMPÉTENCES
+    ===================================== */
+
+    .competences-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .comp-panel {
+        padding: 21px 18px;
+    }
+
+    .comp-panel h2 {
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .comp-qualities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .comp-quality {
+        padding: 13px 10px;
+        gap: 5px;
+    }
+
+    .comp-quality strong {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .comp-quality small {
+        color: #e4ecf7;
+        font-size: 13px;
+    }
+
+    .comp-tags {
+        gap: 8px;
+    }
+
+    .comp-tags span {
+        font-size: 14px;
+        padding: 9px 11px;
+    }
+
+    .comp-next {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin-top: 15px;
+        padding: 19px;
+    }
+
+    .comp-goals li {
+        font-size: 14px;
+        padding: 9px 11px;
+    }
+
+
+    /* =====================================
+       05 — FORMATION
+    ===================================== */
+
+    .formation-facts,
+    .formation-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .formation-facts {
+        margin-bottom: 15px;
+    }
+
+    .formation-fact {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        gap: 8px;
+    }
+
+    .formation-fact span {
+        font-size: 12px;
+    }
+
+    .formation-fact strong {
+        font-size: 18px;
+    }
+
+    .formation-panel {
+        padding: 21px 18px;
+    }
+
+    .formation-panel h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .formation-skills,
+    .formation-tests {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .formation-skills span,
+    .formation-tests li {
+        font-size: 14px;
+        line-height: 1.45;
+        padding: 12px 9px;
+        overflow-wrap: break-word;
+    }
+
+    .formation-note {
+        font-size: 16px;
+    }
+
+    .formation-cess {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .formation-session {
+        max-width: 100%;
+        margin: 20px auto 0;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .formation-session small {
+        font-size: 13px;
+    }
+
+
+    /* =====================================
+       06 — PLAN D'ACTION
+    ===================================== */
+
+    .plan-steps {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .plan-steps::before {
+        display: none;
+    }
+
+    .plan-step {
+        min-height: 0;
+        padding: 20px 19px;
+    }
+
+    .plan-number {
+        width: 46px;
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .plan-step h2 {
+        font-size: 19px;
+        margin: 14px 0 9px;
+    }
+
+    .plan-step p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .plan-step p + p {
+        margin-top: 11px;
+    }
+
+    .plan-alternative {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 19px;
+    }
+
+
+    /* =====================================
+       07 — MON AVENIR
+    ===================================== */
+
+    .avenir-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .avenir-vision {
+        padding: 24px 20px;
+    }
+
+    .avenir-vision h2 {
+        font-size: clamp(25px, 7vw, 32px);
+        line-height: 1.25;
+    }
+
+    .avenir-vision-text {
+        font-size: 17px;
+    }
+
+    .avenir-passion {
+        margin-top: 19px;
+        padding-top: 15px;
+    }
+
+    .avenir-passion p {
+        font-size: 16px;
+    }
+
+    .avenir-objectifs {
+        gap: 11px;
+    }
+
+    .avenir-goal {
+        min-height: auto;
+        padding: 17px 15px;
+        gap: 14px;
+    }
+
+    .avenir-number {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .avenir-goal h3 {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .avenir-goal p {
+        font-size: 16px;
+    }
+
+    .avenir-conclusion {
+        margin-top: 15px;
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .avenir-conclusion p:not(.avenir-label) {
+        font-size: 16px;
+    }
+
+
+    /* =====================================
+       NAVIGATION INFÉRIEURE
+    ===================================== */
+
+    .page-navigation {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+        margin-top: 28px;
+        width: 100%;
+    }
+
+    .page-navigation span {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .page-navigation a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 0;
+        min-height: 50px;
+        padding: 11px 9px;
+
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: center;
+        border-radius: 11px;
+    }
+
+    .page-navigation a:first-of-type {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .page-navigation a:last-of-type {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+}
+
+
+/* ===== TRÈS PETITS ÉCRANS ===== */
+
+@media (max-width: 390px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero .journey-stop > summary {
+        font-size: 12px;
+    }
+
+    .formation-skills,
+    .formation-tests {
+        grid-template-columns: 1fr;
+    }
+
+    .comp-quality strong {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   ACCUEIL MOBILE — HERO CINÉMATIQUE
+   Image originale + chemin interactif
+========================================= */
+
+@media (max-width: 800px) {
+
+    /* Fond de la page */
+
+    body main section.hero {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+
+        min-height: auto !important;
+        padding: 28px 0 0 !important;
+        gap: 20px !important;
+
+        background: #07101f !important;
+        text-align: center;
+        overflow: visible !important;
+    }
+
+    /* ===== TEXTES DU HERO ===== */
+
+    body main section.hero .hero-content {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 3;
+    }
+
+    body main section.hero .hero-label {
+        font-size: 11px;
+        letter-spacing: 1.7px;
+        margin-bottom: 15px;
+    }
+
+    body main section.hero h1 {
+        font-size: clamp(31px, 8vw, 42px) !important;
+        line-height: 1.16;
+        margin-bottom: 17px;
+    }
+
+    body main section.hero h2 {
+        font-size: clamp(20px, 5vw, 26px) !important;
+        margin-bottom: 15px;
+    }
+
+    body main section.hero .hero-code {
+        font-size: clamp(12px, 3.7vw, 16px) !important;
+        margin: 0 0 18px;
+    }
+
+    body main section.hero .hero-description {
+        color: #e4ecf7;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    body main section.hero .hero-button {
+        margin-top: 21px;
+        padding: 14px 23px;
+
+        font-size: 14px;
+        box-shadow: 0 0 24px rgba(247,187,98,.16);
+    }
+
+    /* ===== GRANDE SCÈNE ===== */
+
+    body main section.hero .hero-visual {
+        display: block !important;
+        flex: none !important;
+
+        width: 100% !important;
+        max-width: 560px;
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 0 auto !important;
+        position: relative;
+    }
+
+    /* Supprimer l'image dans une carte séparée */
+
+    body main section.hero .hero-visual::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Illustration originale sur toute la scène */
+
+    body main section.hero
+    .hero-visual .journey-scene {
+        position: relative !important;
+
+        display: block !important;
+        width: 100% !important;
+        height: clamp(580px, 165vw, 760px) !important;
+
+        background-image:
+            linear-gradient(
+                180deg,
+                #07101f 0%,
+                rgba(7,16,31,.10) 17%,
+                rgba(7,16,31,.06) 62%,
+                rgba(7,16,31,.45) 100%
+            ),
+            url("hero2.png") !important;
+
+        background-size: cover !important;
+        background-position: 76% center !important;
+        background-repeat: no-repeat !important;
+
+        overflow: visible;
+        isolation: isolate;
+    }
+
+    /* Retirer l'ancien titre ajouté
+       devant les cartes mobiles */
+
+    body main section.hero
+    .hero-visual .journey-scene::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* ===== CHEMIN DORÉ ORIGINAL ===== */
+
+    body main section.hero
+    .hero-visual .journey-scene .journey-path {
+        display: block !important;
+
+        position: absolute !important;
+        inset: 0 !important;
+
+        width: 100% !important;
+        height: 100% !important;
+
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    body main section.hero .path-glow {
+        opacity: .48;
+    }
+
+    body main section.hero .path-line {
+        stroke-width: 3.5;
+        filter: drop-shadow(0 0 7px #f7bb62);
+    }
+
+    /* ===== ÉTAPES SUR LE CHEMIN ===== */
+
+    body main section.hero
+    .hero-visual .journey-stop {
+        position: absolute !important;
+
+        right: auto !important;
+        bottom: auto !important;
+
+        width: max-content !important;
+        max-width: 45%;
+        margin: 0 !important;
+
+        transform: none !important;
+
+        z-index: 4;
+    }
+
+    body main section.hero
+    .hero-visual .journey-stop[open] {
+        z-index: 30;
+    }
+
+    body main section.hero
+    .hero-visual .journey-stop > summary {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        width: max-content !important;
+        max-width: 100%;
+        min-height: 42px;
+
+        padding: 9px 11px !important;
+        gap: 7px;
+
+        white-space: nowrap;
+        font-size: 12px !important;
+        font-weight: 700;
+
+        color: #fff;
+
+        background: rgba(7,16,31,.88) !important;
+        border: 1px solid #f7bb62;
+        border-radius: 22px !important;
+
+        box-shadow:
+            0 0 14px rgba(247,187,98,.25);
+
+        backdrop-filter: blur(8px);
+    }
+
+    body main section.hero
+    .hero-visual .journey-stop summary span {
+        color: #f7bb62;
+        font-size: 12px;
+    }
+
+    /* Position des étapes */
+
+    body main section.hero .stop-1 {
+        left: 5% !important;
+        top: 86% !important;
+    }
+
+    body main section.hero .stop-2 {
+        left: 27% !important;
+        top: 69% !important;
+    }
+
+    body main section.hero .stop-3 {
+        left: 52% !important;
+        top: 51% !important;
+    }
+
+    body main section.hero .stop-4 {
+        left: 25% !important;
+        top: 35% !important;
+    }
+
+    body main section.hero .stop-5 {
+        left: 56% !important;
+        top: 19% !important;
+    }
+
+    body main section.hero .stop-6 {
+        left: 60% !important;
+        top: 3% !important;
+    }
+
+    /* Bulles interactives */
+
+    body main section.hero
+    .hero-visual .journey-stop > p {
+        position: absolute !important;
+
+        top: calc(100% + 8px) !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+
+        width: 210px !important;
+        max-width: calc(100vw - 40px);
+
+        margin: 0 !important;
+        padding: 13px;
+
+        transform: none !important;
+
+        font-size: 14px;
+        text-align: left;
+        line-height: 1.5;
+
+        background: #10203a;
+        border-radius: 12px;
+    }
+
+    /* Bulles des étapes de droite */
+
+    body main section.hero
+    .hero-visual .stop-3 > p,
+    body main section.hero
+    .hero-visual .stop-5 > p,
+    body main section.hero
+    .hero-visual .stop-6 > p {
+        left: auto !important;
+        right: 0 !important;
+    }
+
+    /* Bulles des étapes inférieures */
+
+    body main section.hero
+    .hero-visual .stop-1 > p,
+    body main section.hero
+    .hero-visual .stop-2 > p {
+        top: auto !important;
+        bottom: calc(100% + 8px) !important;
+    }
+
+    /* Éviter les débordements horizontaux */
+
+    body {
+        overflow-x: clip;
+    }
+}
+
+
+/* =========================================
+   ACCUEIL MOBILE — SCÈNE VERTICALE
+========================================= */
+
+@media (max-width: 800px) {
+
+    body main section.hero {
+        background: #07101f !important;
+        padding-bottom: 0 !important;
+        gap: 0 !important;
+    }
+
+    /* Texte au-dessus de l'illustration */
+
+    body main section.hero .hero-content {
+        position: relative !important;
+        z-index: 5 !important;
+    }
+
+    /* Scène qui commence derrière le texte */
+
+    body main section.hero .hero-visual {
+        position: relative !important;
+        z-index: 2 !important;
+
+        width: 100% !important;
+        max-width: 560px !important;
+        height: auto !important;
+
+        margin: -140px auto 0 !important;
+    }
+
+    /* Illustration verticale du mobile */
+
+    body main section.hero
+    .hero-visual .journey-scene {
+
+        position: relative !important;
+        display: block !important;
+
+        width: 100% !important;
+        height: clamp(690px, 190vw, 900px) !important;
+
+        background-image:
+            linear-gradient(
+                180deg,
+                #07101f 0%,
+                rgba(7,16,31,.05) 22%,
+                transparent 70%,
+                rgba(7,16,31,.13) 100%
+            ),
+            url("hero-mobile-final.png") !important;
+
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+
+        overflow: visible !important;
+    }
+
+    /* Supprimer les anciennes illustrations */
+
+    body main section.hero .hero-visual::before,
+    body main section.hero .journey-scene::before,
+    body main section.hero .journey-scene::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Chemin doré SVG original */
+
+    body main section.hero
+    .journey-scene .journey-path {
+
+        display: block !important;
+        position: absolute !important;
+
+        inset: auto !important;
+
+        top: 18% !important;
+        left: 22% !important;
+
+        width: 78% !important;
+        height: 82% !important;
+
+        z-index: 2 !important;
+    }
+
+    /* Étapes interactives */
+
+    body main section.hero .journey-stop {
+        position: absolute !important;
+
+        right: auto !important;
+        bottom: auto !important;
+
+        width: max-content !important;
+        max-width: 46% !important;
+
+        margin: 0 !important;
+        z-index: 4 !important;
+    }
+
+    /* Positions des six étapes */
+
+    body main section.hero .stop-1 {
+        left: 36% !important;
+        top: 89% !important;
+    }
+
+    body main section.hero .stop-2 {
+        left: 54% !important;
+        top: 76% !important;
+    }
+
+    body main section.hero .stop-3 {
+        left: 48% !important;
+        top: 61% !important;
+    }
+
+    body main section.hero .stop-4 {
+        left: 60% !important;
+        top: 45% !important;
+    }
+
+    body main section.hero .stop-5 {
+        left: 48% !important;
+        top: 32% !important;
+    }
+
+    body main section.hero .stop-6 {
+        left: 67% !important;
+        top: 18% !important;
+    }
+
+    /* Style des étapes */
+
+    body main section.hero .journey-stop > summary {
+        min-height: 42px !important;
+        padding: 9px 10px !important;
+
+        font-size: 12px !important;
+        background: rgba(7,16,31,.9) !important;
+
+        border: 1px solid #f7bb62 !important;
+        border-radius: 22px !important;
+
+        box-shadow: 0 0 12px rgba(247,187,98,.24);
+    }
+
+    body main section.hero .journey-stop[open] {
+        z-index: 30 !important;
+    }
+
+    /* Fenêtres des étapes */
+
+    body main section.hero .journey-stop > p {
+        position: absolute !important;
+
+        top: calc(100% + 8px) !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+
+        width: 205px !important;
+        max-width: calc(100vw - 32px) !important;
+
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    body main section.hero .stop-3 > p,
+    body main section.hero .stop-5 > p,
+    body main section.hero .stop-6 > p {
+        left: auto !important;
+        right: 0 !important;
+    }
+
+    body main section.hero .stop-1 > p,
+    body main section.hero .stop-2 > p {
+        top: auto !important;
+        bottom: calc(100% + 8px) !important;
+    }
+}
+
+
+/* Correction : éléments mobiles cachés sur ordinateur */
+
+@media (min-width: 801px) {
+    .mobile-nav-toggle,
+    .mobile-scene-city,
+    .mobile-scene-person,
+    .journey-path-mobile {
+        display: none !important;
+    }
+}
+
+
+/* ===== FINITION — PAGES INTERNES ===== */
+
+main > section:not(.hero) .section-heading {
+    position: relative;
+}
+
+main > section:not(.hero) .section-heading::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    width: 76px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f7bb62,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(247, 187, 98, 0.35);
+    transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    main > section:not(.hero) .section-heading {
+        animation: innerHeadingEnter 0.65s ease-out both;
+    }
+
+    main > section:not(.hero) .section-heading::after {
+        animation: goldenUnderline 0.9s ease-out 0.25s both;
+    }
+
+    @keyframes innerHeadingEnter {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes goldenUnderline {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) scaleX(0);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(-50%) scaleX(1);
+        }
+    }
+}
+
+
+/* ===== ANIMATION FINALE — GOLDEN LIGHT ===== */
+
+.hero-button,
+.page-navigation a {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-button::after,
+.page-navigation a::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    bottom: -40%;
+    left: -65%;
+    width: 35%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .hero-button::after,
+    .page-navigation a::after {
+        animation: goldenLight 6s ease-in-out infinite;
+    }
+
+    @keyframes goldenLight {
+        0%, 60% {
+            left: -65%;
+        }
+
+        82%, 100% {
+            left: 140%;
+        }
+    }
+}
+
+
+/* ===== GOLDEN ENERGY SCAN ===== */
+
+/* Cartes des pages internes */
+
+:is(
+    .parcours-card,
+    .microbus-left,
+    .microbus-right,
+    .metier-panel,
+    .metier-step,
+    .comp-panel,
+    .formation-panel,
+    .plan-step,
+    .avenir-goal
+) {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Rayon lumineux */
+
+:is(
+    .parcours-card,
+    .microbus-left,
+    .microbus-right,
+    .metier-panel,
+    .metier-step,
+    .comp-panel,
+    .formation-panel,
+    .plan-step,
+    .avenir-goal
+)::after {
+    content: "";
+    position: absolute;
+
+    top: -40%;
+    bottom: -40%;
+    left: -55%;
+    width: 45%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(247,187,98,.10),
+        rgba(255,235,172,.55),
+        rgba(247,187,98,.10),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Passage du rayon à l'apparition */
+
+    :is(
+        .parcours-card,
+        .microbus-left,
+        .microbus-right,
+        .metier-panel,
+        .metier-step,
+        .comp-panel,
+        .formation-panel,
+        .plan-step,
+        .avenir-goal
+    ).page-reveal::after {
+        animation: energyScan 1.4s ease-out .15s both;
+    }
+
+    /* Effet lumineux au survol */
+
+    @media (hover: hover) {
+
+        :is(
+            .parcours-card,
+            .microbus-left,
+            .microbus-right,
+            .metier-panel,
+            .metier-step,
+            .comp-panel,
+            .formation-panel,
+            .plan-step,
+            .avenir-goal
+        ):hover {
+            border-color: #f7bb62;
+            box-shadow:
+                0 16px 40px rgba(0,0,0,.30),
+                0 0 28px rgba(247,187,98,.25);
+        }
+
+        :is(
+            .parcours-card,
+            .microbus-left,
+            .microbus-right,
+            .metier-panel,
+            .metier-step,
+            .comp-panel,
+            .formation-panel,
+            .plan-step,
+            .avenir-goal
+        ):hover::after {
+            animation: energyScan 1.2s ease-out both;
+        }
+    }
+
+    @keyframes energyScan {
+        0% {
+            opacity: 0;
+            transform: translateX(0) skewX(-20deg);
+        }
+
+        20% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+            transform: translateX(400%) skewX(-20deg);
+        }
     }
 }

@@ -1,0 +1,158 @@
+
+/* =========================================
+   ACCUEIL MOBILE — CONFIGURATION FINALE
+========================================= */
+
+.mobile-stage-info {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+
+    /* ===== IMAGE ORIGINALE ===== */
+
+    body main section.hero
+    .hero-visual .journey-scene {
+        background-image: url("hero2.png") !important;
+        background-size: auto 100% !important;
+        background-position: right center !important;
+        background-repeat: no-repeat !important;
+    }
+
+
+    /* ===== CHEMIN DORÉ ===== */
+
+    body main section.hero
+    .hero-visual .journey-scene .journey-path {
+        display: block !important;
+        position: absolute !important;
+
+        inset: auto !important;
+        top: 30% !important;
+        left: 5% !important;
+        width: 43% !important;
+        height: 42% !important;
+
+        right: auto !important;
+        bottom: auto !important;
+    }
+
+
+    /* ===== ÉTAPES INTERACTIVES ===== */
+
+    body main section.hero
+    .hero-visual .journey-stop {
+        position: absolute !important;
+        transform: translate(
+            -50%, calc(-100% - 7px)
+        ) !important;
+    }
+
+    /* 01 Irak */
+    body main section.hero .hero-visual .stop-1 {
+        left: 11% !important;
+        top: 73% !important;
+    }
+
+    /* 02 Égypte */
+    body main section.hero .hero-visual .stop-2 {
+        left: 19% !important;
+        top: 65% !important;
+    }
+
+    /* 03 Belgique */
+    body main section.hero .hero-visual .stop-3 {
+        left: 31% !important;
+        top: 57% !important;
+    }
+
+    /* 04 Microbus */
+    body main section.hero .hero-visual .stop-4 {
+        left: 20% !important;
+        top: 50% !important;
+    }
+
+    /* 05 Technifutur */
+    body main section.hero .hero-visual .stop-5 {
+        left: 33% !important;
+        top: 44% !important;
+    }
+
+    /* 06 Mon avenir */
+    body main section.hero .hero-visual .stop-6 {
+        left: 35% !important;
+        top: 36% !important;
+    }
+
+
+    /* ===== ANCIENNES BULLES ===== */
+
+    .hero .journey-scene.mobile-info-ready
+    .journey-stop > p {
+        display: none !important;
+    }
+
+
+    /* ===== PANNEAU D'INFORMATIONS ===== */
+
+    .hero .journey-scene
+    .mobile-stage-info:not([hidden]) {
+        display: block !important;
+        position: absolute !important;
+
+        top: 35% !important;
+        right: 18px !important;
+        left: auto !important;
+        transform: none !important;
+
+        width: min(145px, calc(100% - 30px));
+        padding: 6px;
+
+        z-index: 90;
+        pointer-events: auto;
+
+        color: #e4ecf7;
+        background: rgba(16, 32, 58, 0.97);
+
+        border: 1px solid #f7bb62;
+        border-radius: 14px;
+
+        box-shadow: 0 12px 30px rgba(0,0,0,.35);
+
+        text-align: left;
+    }
+
+
+    /* ===== TITRE DU PANNEAU ===== */
+
+    .mobile-stage-info .stage-info-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+
+        color: #f7bb62;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .mobile-stage-info .stage-info-head button {
+        border: none;
+        background: transparent;
+
+        color: #f7bb62;
+        font-size: 24px;
+
+        cursor: pointer;
+        padding: 2px 6px;
+    }
+
+
+    /* ===== TEXTE DU PANNEAU ===== */
+
+    .mobile-stage-info p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+}
